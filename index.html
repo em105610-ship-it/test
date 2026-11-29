@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>مركز العلم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: RTL site, soft mint ground with peach + lavender accents; one hash-routed page per screen */
+:root{
+  --bg:#f6faf8; --surface:#ffffff; --soft:#e7f4ef; --peach:#fde8dc; --lav:#ece8fb;
+  --fg:#23383a; --muted:#5f7472; --line:#d8e7e2;
+  --accent:#2f9e86; --accent-ink:#ffffff; --accent-2:#e98a64; --accent-3:#8b7fd6;
+  --danger:#c4553f; --ok:#2f9e86;
+  --display:"El Messiri","Tajawal",system-ui,sans-serif;
+  --body:"Tajawal",system-ui,"Segoe UI",sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13201f; --surface:#1a2a29; --soft:#1f3532; --peach:#3a2a24; --lav:#2a2740;
+  --fg:#e6f1ee; --muted:#9db3af; --line:#2c403d;
+  --accent:#5cc7ad; --accent-ink:#0e1d1b; --accent-2:#f0a684; --accent-3:#aca2ec; --danger:#ec8d79; --ok:#5cc7ad;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13201f; --surface:#1a2a29; --soft:#1f3532; --peach:#3a2a24; --lav:#2a2740;
+  --fg:#e6f1ee; --muted:#9db3af; --line:#2c403d;
+  --accent:#5cc7ad; --accent-ink:#0e1d1b; --accent-2:#f0a684; --accent-3:#aca2ec; --danger:#ec8d79; --ok:#5cc7ad;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.7;direction:rtl}
+h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--accent-3);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);margin-inline-end:auto}
+.logo-slot{width:42px;height:42px;border-radius:12px;border:2px dashed var(--accent);display:grid;place-items:center;font-size:11px;color:var(--accent);font-weight:700}
+.brand b{font-family:var(--display);font-size:1.3rem}
+nav.main{display:flex;gap:6px;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:var(--fg);padding:8px 14px;border-radius:999px;font-weight:500}
+nav.main a:hover{background:var(--soft)}
+nav.main a.on{background:var(--soft);color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 20px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-peach{background:var(--accent-2);color:#2a1a12}
+.btn-ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.btn-sm{padding:7px 14px;font-size:.9rem;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover{transition:none;transform:none}}
+
+section{padding-block:56px}
+.eyebrow{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.02em;color:var(--accent);background:var(--soft);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.sec-head{max-width:620px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:8px}
+.sec-head p{color:var(--muted)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--soft),var(--bg) 70%);padding-block:48px 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:34em;margin-bottom:24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{max-width:100%}
+.hero-art svg{width:100%;height:auto;display:block}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats div b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--fg)}
+.stats div span{color:var(--muted);font-size:.9rem}
+
+/* vision mission */
+.vm{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.vm article{border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px}
+.vm article:nth-child(1){background:var(--peach)}
+.vm article:nth-child(2){background:var(--lav)}
+.vm h3{font-size:1.4rem;display:flex;align-items:center;gap:10px}
+.vm .ic{width:40px;height:40px;border-radius:12px;background:var(--surface);display:grid;place-items:center}
+.values{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.values span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:14px}
+.gallery figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--soft)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery svg{width:100%;height:100%;display:block}
+.gallery figcaption{position:absolute;bottom:10px;right:10px;background:var(--surface);color:var(--fg);font-size:.85rem;font-weight:700;padding:4px 12px;border-radius:999px}
+
+/* courses */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:500}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.course{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.course .band{height:90px;display:grid;place-items:center}
+.course .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.course h3{font-size:1.15rem}
+.course p{color:var(--muted);font-size:.95rem;flex:1}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.meta{display:flex;gap:14px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+
+/* portals */
+.portals{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.portal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;gap:18px;align-items:flex-start}
+.portal .ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.portal h3{font-size:1.25rem;margin-bottom:6px}
+.portal p{color:var(--muted);margin-bottom:14px}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* login */
+.login-page{min-height:70vh;display:grid;place-items:center;padding-block:48px}
+.login-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 10%,transparent)}
+.login-card .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px}
+.login-card h2{font-size:1.6rem;margin-bottom:4px}
+.login-card > p{color:var(--muted);margin-bottom:22px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-weight:700;font-size:.95rem}
+.field input,.field select{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:11px 14px;width:100%}
+.field input:focus{border-color:var(--accent);outline:none}
+.err{color:var(--danger);font-size:.9rem;min-height:1.4em;margin-bottom:8px}
+.hint{margin-top:18px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.88rem;color:var(--muted)}
+.hint code{font-family:ui-monospace,monospace;color:var(--fg);direction:ltr;unicode-bidi:embed}
+.switch{margin-top:14px;font-size:.9rem;text-align:center}
+
+/* dashboards */
+.dash{padding-block:32px 56px}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.dash-head h2{font-size:1.7rem}
+.dash-head p{color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.panel h3{font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.kpi{border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.88rem;color:var(--muted)}
+.kpi:nth-child(1){background:var(--soft)} .kpi:nth-child(2){background:var(--peach)} .kpi:nth-child(3){background:var(--lav)}
+
+.drop{border:2px dashed var(--accent);border-radius:14px;padding:26px;text-align:center;background:var(--soft);cursor:pointer;transition:background .15s}
+.drop.over{background:color-mix(in srgb,var(--accent) 18%,var(--soft))}
+.drop p{color:var(--muted);font-size:.92rem}
+.drop strong{display:block;margin:8px 0 2px;color:var(--fg)}
+.upload-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.upload-row .field{flex:1;min-width:180px;margin:0}
+
+.files{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.files li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.files .ft{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.ft.video{background:var(--lav);color:var(--accent-3)} .ft.pdf{background:var(--peach);color:var(--accent-2)} .ft.other{background:var(--soft);color:var(--accent)}
+.files .info{flex:1;min-width:0}
+.files .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .info span{font-size:.82rem;color:var(--muted)}
+.icon-btn{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
+.icon-btn:hover{background:var(--soft);color:var(--danger)}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:.85rem}
+td.num{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px}
+.pill.live{background:var(--peach);color:var(--accent-2)}
+.pill.soon{background:var(--soft);color:var(--accent)}
+.pill.done{background:var(--lav);color:var(--accent-3)}
+
+.session{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.session .date{flex:none;width:58px;text-align:center;border-radius:12px;background:var(--soft);padding:6px 0;line-height:1.2}
+.session .date b{display:block;font-family:var(--display);font-size:1.3rem}
+.session .date span{font-size:.75rem;color:var(--muted)}
+.session .info{flex:1;min-width:0}
+.session .info b{display:block}
+.session .info span{font-size:.85rem;color:var(--muted)}
+
+.room{display:grid;grid-template-columns:1fr 280px;gap:16px}
+.stage{aspect-ratio:16/9;max-width:100%;border-radius:14px;background:linear-gradient(135deg,#1f3a37,#2d2a48);display:grid;place-items:center;color:#e6f1ee;text-align:center;position:relative;overflow:hidden}
+.stage video{width:100%;height:100%;object-fit:contain;background:#000}
+.stage .live-dot{position:absolute;top:12px;right:12px;background:#e46a4c;color:#fff;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.room aside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.attend{background:var(--soft);border-radius:12px;padding:12px;font-size:.92rem}
+.mats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mats li{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem}
+.mats li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+.accr{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);border-radius:12px;padding:8px 14px;font-weight:700;font-size:.95rem;margin-bottom:22px}
+.cert{display:flex;gap:28px;align-items:center;background:linear-gradient(135deg,var(--soft),var(--lav));border-radius:20px;padding:32px}
+.cert-seal{flex:none}
+.cert-text{min-width:0}
+.cert h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:8px}
+.cert p{color:var(--muted);max-width:40em}
+.cert-list{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.cert-list li{background:var(--surface);border-radius:999px;padding:4px 14px;font-weight:500;font-size:.92rem}
+.cert-list li::before{content:"✓ ";color:var(--accent);font-weight:700}
+@media (max-width:640px){.cert{flex-direction:column;text-align:center;padding:24px}.cert-list{justify-content:center}}
+.portal-hero{display:flex;gap:20px;align-items:flex-start;border-radius:20px;padding:28px;margin-bottom:20px}
+.portal-hero .ic{flex:none;width:60px;height:60px;border-radius:18px;background:var(--surface);display:grid;place-items:center}
+.ph-text{min-width:0}
+.portal-hero h2{font-size:1.8rem;margin-bottom:6px}
+.portal-hero p{color:var(--fg);opacity:.85;max-width:40em;margin-bottom:18px}
+.portal-hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;column-gap:12px}
+.steps li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.93rem}
+.note{margin-top:18px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.9rem;color:var(--muted)}
+.small{margin-top:10px;font-size:.85rem;color:var(--muted)}
+@media (max-width:640px){.portal-hero{flex-direction:column;padding:22px}}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 20px;border-radius:12px;font-weight:500;z-index:20}
+.empty{color:var(--muted);text-align:center;padding:18px;font-size:.92rem}
+
+@media (max-width:860px){
+  .hero .wrap,.grid-2,.room{grid-template-columns:1fr}
+  .hero-art{max-width:420px;margin-inline:auto}
+}
+@media (max-width:640px){
+  .vm,.portals{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
+  .gallery figure:first-child{grid-column:span 2;grid-row:auto}
+  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .kpi{padding:12px} .kpi b{font-size:1.3rem}
+  section{padding-block:40px}
+  nav.main{width:100%;justify-content:space-between}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><span class="logo-slot" title="مكان الشعار">شعار</span><b>مركز العلم</b></a>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <a href="#home" data-nav="home">الرئيسية</a>
+      <a href="#home" data-jump="courses">الدورات</a>
+      <a href="#teacher" data-nav="teacher">بوابة المعلم</a>
+      <a href="#student" data-nav="student">بوابة الطالب</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ============ HOME ============ -->
+<div data-view="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">دورات تدريبية · دورات عملية · دورات تأسيس</span>
+        <h1>نبني <span>الأساس</span> ونرافقك حتى تصل</h1>
+        <p class="lead">مركز تعليمي يقدّم دورات لجميع الفئات العمرية، ودورات عملية بتدريب تطبيقي، ودورات تأسيس للطلاب في القراءة والكتابة والرياضيات واللغة الإنجليزية، حضورياً وأونلاين.</p>
+        <div class="accr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m9.5 9 1.8 1.8L14.5 7.5"/></svg><span>شهادات مصدّقة ومعتمدة من وزارة التعليم العالي</span></div>
+        <div class="cta">
+          <a class="btn btn-primary" href="#home" data-jump="courses">تصفّح الدورات</a>
+          <a class="btn btn-ghost" href="#student">بوابة الطالب</a>
+        </div>
+        <div class="stats">
+          <div><b>+13</b><span>دورة متاحة</span></div>
+          <div><b>4</b><span>مستويات تأسيس</span></div>
+          <div><b>حضوري وأونلاين</b><span>اختر ما يناسبك</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 340">
+          <circle cx="210" cy="170" r="150" fill="var(--peach)"/>
+          <circle cx="320" cy="70" r="40" fill="var(--lav)"/>
+          <rect x="90" y="210" width="220" height="26" rx="6" fill="var(--accent)"/>
+          <rect x="105" y="184" width="190" height="26" rx="6" fill="var(--accent-3)"/>
+          <rect x="120" y="158" width="160" height="26" rx="6" fill="var(--accent-2)"/>
+          <rect x="70" y="236" width="260" height="14" rx="7" fill="var(--fg)" opacity=".15"/>
+          <path d="M200 70 L200 150" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M200 72 L250 88 L200 104 Z" fill="var(--accent)"/>
+          <circle cx="110" cy="90" r="8" fill="var(--accent)"/>
+          <circle cx="300" cy="260" r="10" fill="var(--accent-3)"/>
+          <path d="M60 150 l10 -10 m-10 0 l10 10" stroke="var(--accent-2)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M330 150 l8 0 m-4 -4 l0 8" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">من نحن</span><h2>فكرة المركز</h2><p>نؤمن أن كل متعلّم يحتاج بداية صحيحة. لذلك نجمع بين دورات التأسيس التي تبني المهارات من الصفر، ودورات تطويرية لكل الأعمار تفتح أبواباً جديدة.</p></div>
+      <div class="vm">
+        <article>
+          <h3><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></span>رؤيتنا</h3>
+          <p>أن نكون المركز الأقرب لكل متعلّم، ونصنع جيلاً يملك أساساً متيناً وشغفاً دائماً بالتعلّم.</p>
+        </article>
+        <article>
+          <h3><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-3)" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>رسالتنا</h3>
+          <p>تقديم تعليم مبسّط وممتع بأيدي معلمين متخصصين، يبدأ من مستوى الطالب الحقيقي ويرافقه خطوة بخطوة، حضورياً أو عن بُعد.</p>
+        </article>
+      </div>
+      <div class="values"><span>تعليم يبدأ من مستواك</span><span>معلمون متخصصون</span><span>مجموعات صغيرة</span><span>تدريب عملي بأدوات حقيقية</span><span>متابعة مستمرة مع الأهل</span><span>شهادة مصدّقة ومعتمدة</span></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">أجواء المركز</span><h2>صور من المركز</h2><p>هذه صور توضيحية، تُستبدل لاحقاً بصور المركز الحقيقية.</p></div>
+      <div class="gallery" aria-label="معرض صور توضيحي">
+        <figure><svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice"><rect width="400" height="380" fill="var(--soft)"/><rect x="60" y="70" width="280" height="150" rx="10" fill="var(--accent)" opacity=".85"/><path d="M90 120h140M90 150h100M90 180h170" stroke="var(--accent-ink)" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="290" r="26" fill="var(--accent-2)"/><circle cx="200" cy="290" r="26" fill="var(--accent-3)"/><circle cx="290" cy="290" r="26" fill="var(--accent-2)"/><rect x="80" y="320" width="60" height="50" rx="12" fill="var(--accent-2)" opacity=".6"/><rect x="170" y="320" width="60" height="50" rx="12" fill="var(--accent-3)" opacity=".6"/><rect x="260" y="320" width="60" height="50" rx="12" fill="var(--accent-2)" opacity=".6"/></svg><figcaption>قاعة الدروس</figcaption></figure>
+        <figure><svg viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect width="200" height="180" fill="var(--peach)"/><rect x="40" y="40" width="120" height="80" rx="8" fill="var(--surface)"/><path d="M90 65 l25 15 -25 15z" fill="var(--accent-2)"/><rect x="85" y="120" width="30" height="20" fill="var(--fg)" opacity=".2"/></svg><figcaption>حصص أونلاين</figcaption></figure>
+        <figure><svg viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect width="200" height="180" fill="var(--lav)"/><path d="M40 60 h50 a10 10 0 0 1 10 10 v70 a10 10 0 0 0 -10 -10 h-50z" fill="var(--accent-3)"/><path d="M160 60 h-50 a10 10 0 0 0 -10 10 v70 a10 10 0 0 1 10 -10 h50z" fill="var(--surface)"/></svg><figcaption>مكتبة المركز</figcaption></figure>
+        <figure><svg viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect width="200" height="180" fill="var(--soft)"/><text x="100" y="110" text-anchor="middle" font-size="60" font-family="El Messiri, sans-serif" fill="var(--accent)">أ ب ت</text></svg><figcaption>تأسيس القراءة</figcaption></figure>
+        <figure><svg viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect width="200" height="180" fill="var(--peach)"/><text x="100" y="112" text-anchor="middle" font-size="56" font-family="El Messiri, sans-serif" fill="var(--accent-2)" direction="ltr">1+2=3</text></svg><figcaption>تأسيس الرياضيات</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cert">
+        <div class="cert-seal" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="54" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="m44 60 11 11 22-22" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="cert-text">
+          <span class="eyebrow">الشهادة</span>
+          <h2>شهادة مصدّقة ومعتمدة من التعليم العالي</h2>
+          <p>يحصل كل متدرّب يُكمل دورته بنجاح على شهادة مصدّقة ومعتمدة من وزارة التعليم العالي، يقدر يضيفها لسيرته الذاتية ويستخدمها في التقديم على الوظائف والدراسة.</p>
+          <ul class="cert-list"><li>معتمدة رسمياً</li><li>تُذكر فيها عدد الساعات التدريبية</li><li>للدورات العملية والتدريبية</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">الدورات المطروحة</span><h2>اختر دورتك</h2><p>دورات تأسيس للطلاب، ودورات عامة للكبار والشباب. التسجيل مفتوح للدورات القادمة.</p></div>
+      <div class="filters" role="group" aria-label="تصنيف الدورات">
+        <button class="chip on" data-f="all">الكل</button>
+        <button class="chip" data-f="تأسيس">تأسيس</button>
+        <button class="chip" data-f="لغات">لغات</button>
+        <button class="chip" data-f="مهارات">مهارات</button>
+        <button class="chip" data-f="تقنية">تقنية</button>
+        <button class="chip" data-f="عملية">دورات عملية</button>
+      </div>
+      <div class="courses" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">البوابات</span><h2>منصة المركز</h2><p>التعلّم عن بُعد في المركز عبر Google Classroom وGoogle Meet.</p></div>
+      <div class="portals">
+        <div class="portal"><span class="ic" style="background:var(--lav)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-3)" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><div><h3>بوابة المعلم</h3><p>ارفع ملفات الدروس والفيديوهات لكل دورة على Google Classroom، وأدر حصصك على Google Meet.</p><a class="btn btn-primary btn-sm" href="#teacher">بوابة المعلم</a></div></div>
+        <div class="portal"><span class="ic" style="background:var(--peach)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>بوابة الطالب</h3><p>شاهد مواعيد دوراتك، واحضر الحصص الأونلاين، وحمّل المواد من Google Classroom.</p><a class="btn btn-peach btn-sm" href="#student">بوابة الطالب</a></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TEACHER ============ -->
+<div data-view="teacher" hidden>
+  <div class="wrap dash">
+    <div class="portal-hero" style="background:var(--lav)">
+      <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-3)" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span>
+      <div class="ph-text">
+        <h2>بوابة المعلم</h2>
+        <p>صفوف المركز على Google Classroom. ادخل بحساب Google الذي سجّله لك المركز، وارفع ملفات وفيديوهات دوراتك لطلابك.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://classroom.google.com" target="_blank" rel="noopener">الدخول إلى Google Classroom</a>
+          <a class="btn btn-ghost" href="https://meet.google.com" target="_blank" rel="noopener">فتح Google Meet</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>كيف ترفع ملفات الدرس</h3>
+        <ol class="steps">
+          <li><b>افتح صف الدورة</b><span>من Google Classroom اختر الدورة التي تدرّسها.</span></li>
+          <li><b>اذهب إلى تبويب "الواجبات الدراسية"</b><span>اضغط "إنشاء" ثم "مادة" لرفع ملف أو فيديو، أو "واجب" لمهمة يسلّمها الطلاب.</span></li>
+          <li><b>أرفق الملف</b><span>ارفع ملف PDF أو عرضاً تقديمياً من جهازك أو من Google Drive.</span></li>
+          <li><b>للفيديوهات الطويلة</b><span>ارفعها على يوتيوب بخيار "غير مُدرج" وضع الرابط في الصف، فلا تمتلئ مساحتك.</span></li>
+          <li><b>انشر</b><span>يصل الإشعار لكل طلاب الدورة مباشرة.</span></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>الحصص الأونلاين</h3>
+        <ol class="steps">
+          <li><b>فعّل رابط Meet للصف</b><span>من إعدادات الصف في Classroom، فعّل رابط Google Meet ليظهر للطلاب.</span></li>
+          <li><b>ادخل في موعد الحصة</b><span>اضغط على رابط Meet في أعلى صفحة الصف.</span></li>
+          <li><b>سجّل الحضور</b><span>راجع قائمة المشاركين في Meet، أو أنشئ "سؤالاً" قصيراً في Classroom يجيب عليه الحاضرون.</span></li>
+        </ol>
+        <div class="note">تحتاج حساباً أو رمز صف جديد؟ تواصل مع إدارة المركز.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STUDENT ============ -->
+<div data-view="student" hidden>
+  <div class="wrap dash">
+    <div class="portal-hero" style="background:var(--peach)">
+      <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+      <div class="ph-text">
+        <h2>بوابة الطالب</h2>
+        <p>كل دوراتك على Google Classroom: المواد، الفيديوهات، الواجبات، ورابط الحصة المباشرة.</p>
+        <div class="cta">
+          <a class="btn btn-peach" href="https://classroom.google.com" target="_blank" rel="noopener">الدخول إلى Google Classroom</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>مواعيد الدورات</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الدورة</th><th>اليوم</th><th>الوقت</th><th>النوع</th></tr></thead>
+            <tbody id="sTable"></tbody>
+          </table>
+        </div>
+        <p class="small">المواعيد بتوقيت عمّان.</p>
+      </div>
+      <div class="panel">
+        <h3>أول مرة؟ انضم لصفك</h3>
+        <ol class="steps">
+          <li><b>افتح Google Classroom</b><span>من الزر في الأعلى، أو حمّل تطبيق Google Classroom على جوالك.</span></li>
+          <li><b>سجّل الدخول بحساب Google</b><span>استخدم حساب Gmail الخاص بك أو بولي أمرك.</span></li>
+          <li><b>اضغط "+" ثم "الانضمام إلى صف"</b><span>اكتب رمز الصف الذي أرسله لك المركز بعد التسجيل.</span></li>
+          <li><b>في موعد الحصة</b><span>افتح صف الدورة واضغط على رابط Meet لتحضر الحصة المباشرة.</span></li>
+        </ol>
+        <div class="note">ما وصلك رمز الصف؟ تواصل مع إدارة المركز.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer><div class="wrap"><span>© 2026 مركز العلم. جميع الحقوق محفوظة.</span><span>دورات لجميع الفئات · دورات تأسيس</span></div></footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  // ---------- sample data (demo) ----------
+  const COURSES = [
+    {id:'c1',name:'تأسيس القراءة والكتابة',cat:'تأسيس',desc:'للأطفال من 5 إلى 9 سنوات: الحروف، المقاطع، والقراءة بطلاقة.',age:'5–9 سنوات',dur:'8 أسابيع',mode:'حضوري',color:'var(--soft)'},
+    {id:'c2',name:'تأسيس الرياضيات',cat:'تأسيس',desc:'العدّ، العمليات الأربع، وجدول الضرب بطريقة ممتعة.',age:'6–11 سنة',dur:'10 أسابيع',mode:'حضوري وأونلاين',color:'var(--peach)'},
+    {id:'c3',name:'تأسيس اللغة الإنجليزية',cat:'تأسيس',desc:'الحروف والأصوات والكلمات الأساسية للمبتدئين.',age:'6–12 سنة',dur:'8 أسابيع',mode:'أونلاين',color:'var(--lav)'},
+    {id:'c4',name:'المحادثة بالإنجليزية',cat:'لغات',desc:'تحدّث بثقة في المواقف اليومية والعمل.',age:'16+',dur:'6 أسابيع',mode:'أونلاين',color:'var(--soft)'},
+    {id:'c5',name:'الخط العربي',cat:'مهارات',desc:'أساسيات خط الرقعة والنسخ لجميع الأعمار.',age:'10+',dur:'6 أسابيع',mode:'حضوري',color:'var(--peach)'},
+    {id:'c6',name:'مهارات الحاسوب للمبتدئين',cat:'تقنية',desc:'Word وExcel والإنترنت بخطوات واضحة.',age:'14+',dur:'5 أسابيع',mode:'حضوري وأونلاين',color:'var(--lav)'},
+    {id:'c7',name:'البرمجة للأطفال',cat:'تقنية',desc:'التفكير المنطقي وبناء ألعاب بسيطة باستخدام Scratch.',age:'8–13 سنة',dur:'8 أسابيع',mode:'أونلاين',color:'var(--soft)'},
+    {id:'c8',name:'مهارات العرض والإلقاء',cat:'مهارات',desc:'قدّم أفكارك أمام الجمهور بثقة ووضوح.',age:'15+',dur:'4 أسابيع',mode:'حضوري',color:'var(--peach)'},
+    {id:'c9',name:'الإسعافات الأولية',cat:'عملية',desc:'تدريب عملي على الإنعاش القلبي والتعامل مع الإصابات والحالات الطارئة.',age:'16+',dur:'3 أسابيع',mode:'حضوري',color:'var(--lav)'},
+    {id:'c10',name:'التصميم الجرافيكي',cat:'عملية',desc:'تطبيق عملي على Photoshop وIllustrator وتصميم مشاريع حقيقية.',age:'15+',dur:'8 أسابيع',mode:'حضوري وأونلاين',color:'var(--soft)'},
+    {id:'c11',name:'صيانة الهواتف الذكية',cat:'عملية',desc:'فك وتركيب القطع وتشخيص الأعطال الشائعة بأدوات حقيقية.',age:'16+',dur:'6 أسابيع',mode:'حضوري',color:'var(--peach)'},
+    {id:'c12',name:'المحاسبة العملية',cat:'عملية',desc:'قيود يومية وفواتير وتقارير مالية على برامج المحاسبة المستخدمة في السوق.',age:'18+',dur:'6 أسابيع',mode:'حضوري وأونلاين',color:'var(--lav)'},
+    {id:'c13',name:'التصوير والمونتاج',cat:'عملية',desc:'تصوير بالكاميرا والجوال ومونتاج فيديو احترافي لمحتوى السوشال ميديا.',age:'14+',dur:'5 أسابيع',mode:'حضوري',color:'var(--soft)'}
+  ];
+  // ---------- courses grid ----------
+  const icons={تأسيس:'<path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M10 20v-5h4v5"/>',لغات:'<path d="M4 5h16v11H8l-4 4z"/>',مهارات:'<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/>',تقنية:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',عملية:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'};
+  function renderCourses(f){
+    document.getElementById('courseGrid').innerHTML = COURSES.filter(c=>f==='all'||c.cat===f).map(c=>`
+      <article class="course">
+        <div class="band" style="background:${c.color}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--fg)" stroke-width="1.6" opacity=".7">${icons[c.cat]}</svg></div>
+        <div class="body"><span class="tag">${c.cat}</span><h3>${c.name}</h3><p>${c.desc}</p>
+        <div class="meta"><span>الفئة: ${c.age}</span><span>المدة: ${c.dur}</span><span>${c.mode}</span></div></div>
+      </article>`).join('');
+  }
+  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderCourses(b.dataset.f)}));
+  renderCourses('all');
+  // ---------- student schedule ----------
+  const SCHEDULE = [
+    ['c1','الأحد والثلاثاء','4:00 م','حضوري'],
+    ['c2','الاثنين والأربعاء','5:00 م','أونلاين'],
+    ['c3','السبت','11:00 ص','أونلاين'],
+    ['c4','الخميس','7:00 م','أونلاين'],
+    ['c7','الأحد','6:00 م','أونلاين'],
+    ['c9','الثلاثاء','5:00 م','حضوري'],
+    ['c10','الاثنين','6:00 م','حضوري وأونلاين']
+  ];
+  const cname = id => (COURSES.find(c=>c.id===id)||{}).name||'';
+  document.getElementById('sTable').innerHTML = SCHEDULE.map(([id,d,t,k])=>
+    `<tr><td>${cname(id)}</td><td>${d}</td><td class="num">${t}</td><td><span class="pill ${k==='حضوري'?'done':'soon'}">${k}</span></td></tr>`).join('');
+
+  // ---------- routing ----------
+  function route(){
+    let v=(location.hash||'#home').slice(1); if(!['home','teacher','student'].includes(v)) v='home';
+    document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
+    document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault(); const go=()=>document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth'});
+    if(location.hash&&location.hash!=='#home'){location.hash='home';setTimeout(go,50)} else go();
+  }));
+  route();
+})();
+</script>
+
+</body>
+</html>
